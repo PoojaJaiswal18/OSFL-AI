@@ -25,8 +25,8 @@ dataset:
 # Training Configuration
 training:
   # Local training on each client
-  local_epochs: 2  # Epochs per client per round
-  batch_size: 128
+  local_epochs: 5 # Epochs per client per round
+  batch_size: 64
   learning_rate: 0.001
   momentum: 0.9
   weight_decay: 0.0005
@@ -60,7 +60,7 @@ federated:
 # Personalization Configuration
 personalization:
   enabled: true
-  fine_tune_epochs: 1
+  fine_tune_epochs: 3
   fine_tune_lr: 0.0001
   layers_to_fine_tune: ["fc"]  # ["fc"] for last layer only, ["all"] for all layers
 
