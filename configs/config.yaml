@@ -1,0 +1,90 @@
+# One-Shot Federated Learning Configuration
+
+# Model Configuration
+model:
+  name: "resnet18"
+  pretrained: true
+  num_classes: 10
+  freeze_backbone: false  # Set to true for faster initial training
+
+# Dataset Configuration
+dataset:
+  name: "cifar10"
+  data_dir: "./data"
+  num_clients: 2
+
+  # Data distribution settings
+  distribution:
+    type: "non_iid"  # Options: "iid", "non_iid_2class", "non_iid_1class"
+    alpha: 0.5  # Dirichlet concentration parameter (lower = more non-IID)
+
+  # Data split
+  train_split: 0.9
+  val_split: 0.1
+
+# Training Configuration
+training:
+  # Local training on each client
+  local_epochs: 2  # Epochs per client per round
+  batch_size: 128
+  learning_rate: 0.001
+  momentum: 0.9
+  weight_decay: 0.0005
+
+  # Optimizer
+  optimizer: "sgd"  # Options: "sgd", "adam"
+
+  # Learning rate scheduler
+  scheduler:
+    type: "cosine"  # Options: "step", "cosine", "none"
+    warmup_epochs: 0
+
+# Federated Learning Configuration
+federated:
+  num_rounds: 1  # One-shot learning
+  fraction_fit: 1.0  # Fraction of clients for training
+  fraction_evaluate: 1.0  # Fraction of clients for evaluation
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+  # Server settings
+  server:
+    address: "localhost:8080"
+
+  # Aggregation strategy
+  aggregation:
+    strategy: "fedavg"  # Options: "fedavg", "fedprox"
+    weighted: true  # Weight by number of examples
+
+# Personalization Configuration
+personalization:
+  enabled: true
+  fine_tune_epochs: 1
+  fine_tune_lr: 0.0001
+  layers_to_fine_tune: ["fc"]  # ["fc"] for last layer only, ["all"] for all layers
+
+# Evaluation Configuration
+evaluation:
+  eval_interval: 1  # Evaluate every N rounds
+  save_best_model: true
+  metrics:
+    - "accuracy"
+    - "loss"
+    - "per_class_accuracy"
+    - "fairness_std"
+
+# Logging Configuration
+logging:
+  log_dir: "./logs"
+  tensorboard: true
+  save_checkpoints: true
+  checkpoint_dir: "./checkpoints"
+  verbose: true
+
+# Reproducibility
+seed: 42
+deterministic: true
+
+# Device Configuration
+device: 'cpu' # Options: "cuda", "cpu", "auto"

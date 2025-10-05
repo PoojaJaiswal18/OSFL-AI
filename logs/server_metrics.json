@@ -1,0 +1,42 @@
+{
+  "losses_distributed": [
+    [
+      1,
+      1.591313660144806
+    ]
+  ],
+  "losses_centralized": [],
+  "metrics_distributed": {
+    "total_samples": [
+      [
+        1,
+        20000
+      ]
+    ],
+    "accuracy": [
+      [
+        1,
+        51.845
+      ]
+    ],
+    "accuracy_std": [
+      [
+        1,
+        2.4849999999999994
+      ]
+    ],
+    "accuracy_min": [
+      [
+        1,
+        49.36
+      ]
+    ],
+    "accuracy_max": [
+      [
+        1,
+        54.33
+      ]
+    ]
+  },
+  "metrics_centralized": {}
+}
